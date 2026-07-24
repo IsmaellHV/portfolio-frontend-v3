@@ -1,0 +1,72 @@
+---
+/**
+ * Tarjeta estilo neofetch: logo "IHV" compacto + specs del "sistema" +
+ * paleta de colores del theme. 100% estática — cero JS, cero islas.
+ */
+interface Props {
+  locale: 'es' | 'en';
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+
+const LOGO = ` ██╗██╗  ██╗██╗   ██╗
+ ██║██║  ██║██║   ██║
+ ██║███████║██║   ██║
+ ██║██╔══██║╚██╗ ██╔╝
+ ██║██║  ██║ ╚████╔╝
+ ╚═╝╚═╝  ╚═╝  ╚═══╝`;
+
+const info: [string, string][] = es
+  ? [
+      ['os', 'Senior Full-Stack Engineer'],
+      ['kernel', 'IA / LLM'],
+      ['uptime', '10+ años en tech'],
+      ['shell', 'TypeScript · Node · React'],
+      ['ai', 'OpenAI · Ollama · RAG'],
+      ['host', 'Lima, Perú'],
+      ['locale', 'es_PE · en'],
+    ]
+  : [
+      ['os', 'Senior Full-Stack Engineer'],
+      ['kernel', 'AI / LLM'],
+      ['uptime', '10+ years in tech'],
+      ['shell', 'TypeScript · Node · React'],
+      ['ai', 'OpenAI · Ollama · RAG'],
+      ['host', 'Lima, Peru'],
+      ['locale', 'es_PE · en'],
+    ];
+
+const PALETTE = ['bg-term-red/80', 'bg-term-amber/80', 'bg-term-green/80', 'bg-term-cyan/80', 'bg-term-bright/70', 'bg-term-dim/60'];
+---
+
+<div class="term-window w-full max-w-sm" aria-hidden="true">
+  <div class="term-bar">
+    <span class="term-dot bg-term-red/80"></span>
+    <span class="term-dot bg-term-amber/80"></span>
+    <span class="term-dot bg-term-green/80"></span>
+    <span class="ml-2 text-[12px] text-term-dim">ihv — neofetch</span>
+  </div>
+  <div class="p-4 sm:p-5">
+    <pre class="glow select-none text-[9px] leading-[11px] text-term-green sm:text-[10px] sm:leading-[13px]">{LOGO}</pre>
+    <p class="mt-3 text-[12px]">
+      <span class="glow font-bold text-term-green">ismael</span><span class="text-term-dim">@</span><span
+        class="glow font-bold text-term-green">ismaelhv</span>
+    </p>
+    <p class="text-[12px] text-term-dim">─────────────────</p>
+    <dl class="space-y-0.5 text-[12px]">
+      {
+        info.map(([k, v]) => (
+          <div class="flex gap-2">
+            <dt class="w-14 shrink-0 text-term-amber">{k}</dt>
+            <dd class="text-term-text">{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="mt-3 flex gap-1">
+      {PALETTE.map((c) => <span class={`h-2.5 w-5 rounded-[2px] ${c}`}></span>)}
+    </div>
+    <p class="cursor mt-3 text-[12px] text-term-dim">λ</p>
+  </div>
+</div>

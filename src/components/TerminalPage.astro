@@ -1,0 +1,219 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import NeofetchCard from '@/components/NeofetchCard.astro';
+import ChatWidget from '@/components/ChatWidget';
+import TerminalPrompt from '@/components/TerminalPrompt';
+import { getPortfolioData, type Locale } from '@/data/portfolio';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const data = getPortfolioData(locale);
+const { profile, about, experiences, featuredProjects, stats } = data;
+
+const es = locale === 'es';
+const L = {
+  title: es
+    ? 'Ismael Hurtado — Senior Full-Stack Engineer · IA/LLM'
+    : 'Ismael Hurtado — Senior Full-Stack Engineer · AI/LLM',
+  nav: { about: './about', exp: './experience', proj: './projects', contact: './contact' },
+  sec: {
+    about: es ? 'cat about.md' : 'cat about.md',
+    exp: es ? 'ls ~/experiencia --detalle' : 'ls ~/experience --detail',
+    proj: es ? 'ls ~/proyectos' : 'ls ~/projects',
+    contact: es ? './contacto.sh --interactivo' : './contact.sh --interactive',
+  },
+  visit: es ? 'abrir' : 'open',
+  source: es ? 'código' : 'source',
+  langHref: es ? '/en/' : '/',
+  langLabel: es ? 'EN' : 'ES',
+  footer: es ? 'construido con Astro + islas React · 0 dependencias 3D' : 'built with Astro + React islands · zero 3D deps',
+};
+
+// Resumen plano para la terminal interactiva
+const whoamiLines = [profile.name, profile.role + ' · ' + profile.status, profile.tagline];
+const expLines = experiences.flatMap((e) => [
+  `${e.company}  [${e.period}]`,
+  ...e.roles.flatMap((r) => r.description.slice(0, 1).map((d) => `  » ${d}`)),
+]);
+const projLines = featuredProjects.map((p) => `${p.title.padEnd(14)} ${p.link ?? ''}`);
+const CONTACT_EMAIL = 'ismaelhurtadov@gmail.com';
+
+// Chatbot LLM (portfolio-backend-v1 → POST /Utilitie/Chat/ask). Sin env = modo offline elegante.
+const CHAT_API = import.meta.env.PUBLIC_CHAT_API ?? '';
+const CHAT_AUTH = import.meta.env.PUBLIC_CHAT_AUTH ?? '';
+---
+
+<Layout lang={locale} title={L.title} description={profile.summary}>
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 border-b border-term-border bg-term-bg/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-3 text-[13px]">
+      <a href={es ? '/' : '/en/'} class="glow font-bold text-term-green no-underline">ismael@ismaelhv:~$</a>
+      <a href="#about" class="tk">{L.nav.about}</a>
+      <a href="#experience" class="tk">{L.nav.exp}</a>
+      <a href="#projects" class="tk">{L.nav.proj}</a>
+      <a href="#contact" class="tk">{L.nav.contact}</a>
+      <span class="flex-1"></span>
+      <a
+        href={L.langHref}
+        class="rounded border border-term-border px-2 py-0.5 text-term-amber no-underline hover:border-term-amber"
+        >{L.langLabel}</a
+      >
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4">
+    <!-- HERO -->
+    <section class="grid items-center gap-8 py-14 md:grid-cols-[1.1fr_0.9fr] md:py-20">
+      <div>
+        <p class="text-term-dim">$ whoami</p>
+        <h1 class="glow mt-2 text-3xl font-bold text-term-bright sm:text-4xl">{profile.name}</h1>
+        <p class="glow-amber mt-1 text-lg text-term-amber">{profile.role}</p>
+        <p class="mt-4 max-w-xl text-term-text">{profile.tagline}</p>
+        <p class="cursor mt-6 text-term-dim">
+          {es ? 'listo. esperando instrucciones' : 'ready. awaiting instructions'}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-4 text-[13px]">
+          {profile.socials.map((s) => (
+            <a class="tk" href={s.url} target="_blank" rel="noopener noreferrer">[{s.platform.toLowerCase()}]</a>
+          ))}
+          <a class="tk" href="mailto:ismaelhurtadov@gmail.com">[email]</a>
+        </div>
+        <div class="mt-8 flex gap-8">
+          {stats.map((s) => (
+            <div>
+              <div class="glow text-2xl font-bold text-term-green">{s.num}</div>
+              <div class="text-[12px] text-term-dim">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="hidden justify-center md:flex">
+        <NeofetchCard locale={locale} />
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="scroll-mt-20 py-10">
+      <h2 class="glow mb-4 text-term-green">
+        <span class="text-term-dim">$</span> {L.sec.about}
+      </h2>
+      <div class="term-window p-5 sm:p-6">
+        {about.paragraphs.map((p) => <p class="mb-3 max-w-3xl last:mb-0">{p}</p>)}
+        <dl class="mt-5 grid gap-1 border-t border-term-border pt-4 text-[13px] sm:grid-cols-3">
+          {about.meta.map(([k, v]) => (
+            <div>
+              <dt class="inline text-term-dim">{k}:</dt>
+              <dd class="inline text-term-bright"> {v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="scroll-mt-20 py-10">
+      <h2 class="glow mb-4 text-term-green">
+        <span class="text-term-dim">$</span> {L.sec.exp}
+      </h2>
+      <div class="space-y-4">
+        {experiences.map((e) => (
+          <article class="term-window p-5 sm:p-6">
+            <header class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span class="text-term-dim">drwxr-xr-x</span>
+              <h3 class="glow font-bold text-term-bright">{e.company}/</h3>
+              <span class="text-term-amber">[{e.period}]</span>
+              {e.location && <span class="text-[12px] text-term-dim">{e.location}</span>}
+            </header>
+            {e.roles.map((r) => (
+              <div class="mt-4">
+                <p class="text-term-cyan">
+                  ── {r.role} <span class="text-term-dim">· {r.period}</span>
+                </p>
+                <ul class="mt-2 space-y-1.5">
+                  {r.description.map((d) => (
+                    <li class="flex gap-2">
+                      <span class="text-term-green">»</span>
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-2 text-[12px] text-term-dim">
+                  # {r.tags.join(' · ')}
+                </p>
+              </div>
+            ))}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="scroll-mt-20 py-10">
+      <h2 class="glow mb-4 text-term-green">
+        <span class="text-term-dim">$</span> {L.sec.proj}
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {featuredProjects.map((p) => (
+          <article class="term-window flex flex-col p-5">
+            <header class="flex items-baseline justify-between gap-2">
+              <h3 class="glow font-bold text-term-bright">{p.title}</h3>
+              <span class="text-[12px] text-term-amber">{p.year}</span>
+            </header>
+            <p class="mt-2 flex-1 text-[13px]">{p.description}</p>
+            <p class="mt-3 text-[12px] text-term-dim"># {p.tags.join(' · ')}</p>
+            <footer class="mt-3 flex gap-4 text-[13px]">
+              {p.link && (
+                <a class="tk" href={p.link} target="_blank" rel="noopener noreferrer">
+                  $ {L.visit} ↗
+                </a>
+              )}
+              {p.github && (
+                <a class="tk" href={p.github} target="_blank" rel="noopener noreferrer">
+                  $ {L.source} ↗
+                </a>
+              )}
+            </footer>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- CONTACT / interactive terminal -->
+    <section id="contact" class="scroll-mt-20 py-10">
+      <h2 class="glow mb-4 text-term-green">
+        <span class="text-term-dim">$</span> {L.sec.contact}
+      </h2>
+      <div class="term-window">
+        <div class="term-bar">
+          <span class="term-dot bg-term-red/80"></span>
+          <span class="term-dot bg-term-amber/80"></span>
+          <span class="term-dot bg-term-green/80"></span>
+          <span class="ml-2 text-[12px] text-term-dim">ismael@ismaelhv: ~/contact — zsh</span>
+        </div>
+        <div class="p-5 sm:p-6">
+          <TerminalPrompt
+            client:load
+            locale={locale}
+            whoami={whoamiLines}
+            experience={expLines}
+            projects={projLines}
+            contactEmail={CONTACT_EMAIL}
+            chatApi={CHAT_API}
+            chatAuth={CHAT_AUTH}
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <ChatWidget client:load locale={locale} chatApi={CHAT_API} chatAuth={CHAT_AUTH} />
+
+  <footer class="mt-10 border-t border-term-border py-8 text-center text-[12px] text-term-dim">
+    <p>
+      exit 0 · © {new Date().getFullYear()} Ismael Hurtado · {L.footer}
+    </p>
+  </footer>
+</Layout>

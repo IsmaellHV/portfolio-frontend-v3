@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-term-bg: #070b07;
+  --color-term-panel: #0b110b;
+  --color-term-border: #1c2b1c;
+  --color-term-text: #b8ccb8;
+  --color-term-dim: #5c705c;
+  --color-term-green: #4ade80;
+  --color-term-bright: #86efac;
+  --color-term-amber: #fbbf24;
+  --color-term-red: #f87171;
+  --color-term-cyan: #67e8f9;
+}
+
+html {
+  background: var(--color-term-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-mono);
+  color: var(--color-term-text);
+  background: var(--color-term-bg);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--color-term-green);
+  color: var(--color-term-bg);
+}
+
+/* — CRT scanlines + vignette, very subtle — */
+.crt::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px);
+  opacity: 0.35;
+}
+.crt::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 49;
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* — blinking block cursor — */
+.cursor::after {
+  content: '█';
+  margin-left: 2px;
+  color: var(--color-term-green);
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* — glow for headings/prompt — */
+.glow {
+  text-shadow: 0 0 8px rgba(74, 222, 128, 0.45);
+}
+.glow-amber {
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+/* — terminal window chrome — */
+.term-window {
+  background: var(--color-term-panel);
+  border: 1px solid var(--color-term-border);
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-term-border);
+}
+.term-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+}
+
+/* — links as terminal tokens — */
+a.tk {
+  color: var(--color-term-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(103, 232, 249, 0.35);
+}
+a.tk:hover {
+  color: var(--color-term-bright);
+  border-bottom-color: var(--color-term-bright);
+  text-shadow: 0 0 8px rgba(134, 239, 172, 0.5);
+}
+
+/* — reduced motion: kill blink/animations — */
+@media (prefers-reduced-motion: reduce) {
+  .cursor::after {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
