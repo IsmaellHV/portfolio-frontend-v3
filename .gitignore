@@ -3,3 +3,8 @@ dist/
 .astro/
 .env
 .DS_Store
+*.tsbuildinfo
+.env.*
+docs/
+.impeccable*/
+
