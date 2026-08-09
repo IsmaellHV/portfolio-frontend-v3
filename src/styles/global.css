@@ -8,7 +8,7 @@
   --color-term-panel: #0b110b;
   --color-term-border: #1c2b1c;
   --color-term-text: #b8ccb8;
-  --color-term-dim: #5c705c;
+  --color-term-dim: #7c917c; /* lifted from #5c705c → ≥4.5:1 (5.6–5.9:1) on bg/panel for WCAG AA */
   --color-term-green: #4ade80;
   --color-term-bright: #86efac;
   --color-term-amber: #fbbf24;
@@ -97,15 +97,33 @@ body {
 }
 
 /* — links as terminal tokens — */
+/* Underline via text-decoration (not border-bottom) so it hugs the text when
+   the hit area grows; min-height gives a ≥44px touch/click target (WCAG 2.5.5). */
 a.tk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--color-term-cyan);
-  text-decoration: none;
-  border-bottom: 1px dashed rgba(103, 232, 249, 0.35);
+  text-decoration: underline dashed;
+  text-decoration-color: rgba(103, 232, 249, 0.4);
+  text-underline-offset: 3px;
 }
 a.tk:hover {
   color: var(--color-term-bright);
-  border-bottom-color: var(--color-term-bright);
+  text-decoration-color: var(--color-term-bright);
   text-shadow: 0 0 8px rgba(134, 239, 172, 0.5);
+}
+
+/* — visible keyboard focus (was missing entirely; inputs use outline-none) — */
+:focus-visible {
+  outline: 2px solid var(--color-term-amber);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-term-amber);
+  outline-offset: 2px;
 }
 
 /* — reduced motion: kill blink/animations — */
