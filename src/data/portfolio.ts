@@ -151,14 +151,14 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
     ],
     experiences: [
       {
-        company: 'SICRED México',
-        period: 'May 2025 — 2026',
-        duration: '1 año',
-        location: 'Remoto — México',
+        company: 'Sicred Informática Ltda',
+        period: 'Ene 2026 a Jul 2026',
+        duration: '7 meses',
+        location: 'México · Remoto',
         roles: [
           {
             role: 'Full-Stack Developer',
-            period: 'May 2025 — 2026',
+            period: 'Ene 2026 a Jul 2026',
             description: [
               'Plataforma de microservicios (NestJS + Fastify + Prisma) para la gestión de promotores y operaciones de crédito, con arquitectura Hexagonal + DDD + Clean.',
               'App móvil (React Native + Expo) y frontend web (React + RSuite + Tailwind) que consumen los microservicios.',
@@ -170,52 +170,14 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
         ],
       },
       {
-        company: 'Exandal Holding Group',
-        period: '2025 — 2026',
-        duration: '1 año',
-        location: 'Lima, Perú',
-        roles: [
-          {
-            role: 'Full-Stack Developer',
-            period: '2025 — 2026',
-            description: [
-              'Mantenimiento y mejoras del sistema de gestión y análisis de calidad agroindustrial (ensayos de laboratorio, trazabilidad por lote) sobre Node.js y SAP HANA.',
-              'Módulo de Tickets (mesa de ayuda) sobre SAP HANA: flujo asignación/proceso/revisión/cierre, adjuntos, planificador Gantt y panel de reportes/KPIs.',
-              'ExcoBot: chatbot con OpenAI (function calling) para la trazabilidad de órdenes SAP con gráficos KPI.',
-              'Chatbot con RAG híbrido (BM25 + LSA, 100% local) sobre informes de calidad e inocuidad — base de mi tesis de Maestría en IA.',
-            ],
-            tags: ['Node.js', 'SAP HANA', 'OpenAI', 'RAG'],
-          },
-        ],
-      },
-      {
-        company: 'BizPeru',
-        period: '2024 — 2025',
-        duration: '1 año',
-        location: 'Remoto, Perú',
-        roles: [
-          {
-            role: 'Full-Stack Developer (Freelance)',
-            period: '2024 — 2025',
-            description: [
-              'Chatbot de WhatsApp (whatsapp-web.js + OpenAI) multi-sesión y en tiempo real para atención al cliente.',
-              'Pasarela de pago Niubiz en la tienda online (NestJS + Fastify + Prisma · Next.js 16).',
-              'Automatización de red ISP: MikroTik (RouterOS API) y SmartOLT (fibra óptica), con facturación y vouchers en PDF.',
-              'CI/CD con GitHub Actions y Docker, y seguridad con Cloudflare (WAF, rate limiting, Turnstile).',
-            ],
-            tags: ['NestJS', 'Next.js', 'OpenAI', 'MikroTik', 'Cloudflare'],
-          },
-        ],
-      },
-      {
         company: 'Municipalidad Metropolitana de Lima',
-        period: '2023 — 2026',
-        duration: '3 años',
+        period: 'Jul 2023 a Dic 2025',
+        duration: '2 años y medio',
         location: 'Lima, Perú',
         roles: [
           {
             role: 'Analista Programador Senior',
-            period: '2023 — 2026',
+            period: 'Jul 2023 a Dic 2025',
             description: [
               'Parte del equipo que desarrolló el SIAM: microservicios Node.js/TypeScript con Docker, CI/CD por módulo (GitHub Actions) y arquitectura Hexagonal + DDD.',
               'Módulos del Sistema de Fiscalización Electrónica (foto y videopapeletas): APIs REST, visor geoespacial (deck.gl/Leaflet) y streaming de video.',
@@ -229,13 +191,13 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
       },
       {
         company: 'Autoridad de Transporte Urbano (ATU)',
-        period: '2020 — 2023',
+        period: 'Ene 2021 a Ene 2023',
         duration: '2 años',
         location: 'Remoto, Perú',
         roles: [
           {
             role: 'Analista Programador',
-            period: '2020 — 2023',
+            period: 'Ene 2021 a Ene 2023',
             description: [
               'Módulo de papeletas del Sistema de Registro de Actividades (SRA) con APIs REST (Node.js/Express, SOLID).',
               'Módulo TUPA de la Pasarela de Pagos (JWT + Niubiz).',
@@ -249,13 +211,13 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
       },
       {
         company: 'Cobra Perú',
-        period: '2014 — 2021',
+        period: 'Dic 2014 a Dic 2020',
         duration: '6 años',
         location: 'Lima, Perú',
         roles: [
           {
             role: 'Analista de Sistemas — Central',
-            period: '2018 — 2021',
+            period: '2018 a 2020',
             description: [
               'Lideré la selección y formación del equipo de desarrollo web (JS/Node.js) e implementé el sistema GIA de gestión integral de administración (Zona Andina).',
               'Administré bases de datos (SQL Server, MongoDB) y tableros de BI (Qlik Sense, Power BI) para la alta dirección.',
@@ -264,7 +226,7 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
           },
           {
             role: 'Analista Programador — Telecomunicaciones',
-            period: '2016 — 2018',
+            period: '2016 a 2018',
             description: [
               'Módulos y reportes de producción y calidad (JS/Node.js) y automatización del envío de indicadores por correo (C# + SQL Server).',
             ],
@@ -272,7 +234,7 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
           },
           {
             role: 'Desarrollador BD / Analista Programador',
-            period: '2015 — 2016',
+            period: '2015 a 2016',
             description: [
               'Procedimientos almacenados de indicadores (SQL Server 2008 R2) y automatización de backups de base de datos.',
             ],
@@ -280,7 +242,7 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
           },
           {
             role: 'Analista Estadístico',
-            period: '2014 — 2015',
+            period: 'Dic 2014 a 2015',
             description: [
               'Análisis de indicadores de producción y calidad del cliente Telefónica del Perú.',
               'Dashboards y KPIs corporativos en Power BI.',
@@ -379,14 +341,14 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
     ],
     experiences: [
       {
-        company: 'SICRED México',
-        period: 'May 2025 — 2026',
-        duration: '1 yr',
-        location: 'Remote — Mexico',
+        company: 'Sicred Informática Ltda',
+        period: 'Jan 2026 to Jul 2026',
+        duration: '7 mos',
+        location: 'Mexico · Remote',
         roles: [
           {
             role: 'Full-Stack Developer',
-            period: 'May 2025 — 2026',
+            period: 'Jan 2026 to Jul 2026',
             description: [
               'Microservices platform (NestJS + Fastify + Prisma) for credit-agent management and operations, with Hexagonal + DDD + Clean architecture.',
               'Mobile app (React Native + Expo) and web frontend (React + RSuite + Tailwind) consuming the microservices.',
@@ -398,52 +360,14 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
         ],
       },
       {
-        company: 'Exandal Holding Group',
-        period: '2025 — 2026',
-        duration: '1 yr',
-        location: 'Lima, Peru',
-        roles: [
-          {
-            role: 'Full-Stack Developer',
-            period: '2025 — 2026',
-            description: [
-              'Maintained and extended the agro-industrial quality management and analysis system (lab assays, per-lot traceability) on Node.js and SAP HANA.',
-              'Tickets module (help desk) on SAP HANA: assignment/in-progress/review/closing workflow, attachments, a Gantt planner and a reports/KPIs dashboard.',
-              'ExcoBot: an OpenAI chatbot (function calling) for SAP order traceability with KPI charts.',
-              'RAG chatbot with hybrid retrieval (BM25 + LSA, 100% local) over quality and food-safety reports — the basis of my M.Sc. thesis in AI.',
-            ],
-            tags: ['Node.js', 'SAP HANA', 'OpenAI', 'RAG'],
-          },
-        ],
-      },
-      {
-        company: 'BizPeru',
-        period: '2024 — 2025',
-        duration: '1 yr',
-        location: 'Remote, Peru',
-        roles: [
-          {
-            role: 'Full-Stack Developer (Freelance)',
-            period: '2024 — 2025',
-            description: [
-              'WhatsApp chatbot (whatsapp-web.js + OpenAI), multi-session and real-time, for customer support.',
-              'Niubiz payment gateway in the online store (NestJS + Fastify + Prisma · Next.js 16).',
-              'ISP network automation: MikroTik (RouterOS API) and SmartOLT (fiber), with PDF invoicing and vouchers.',
-              'CI/CD with GitHub Actions and Docker, and security with Cloudflare (WAF, rate limiting, Turnstile).',
-            ],
-            tags: ['NestJS', 'Next.js', 'OpenAI', 'MikroTik', 'Cloudflare'],
-          },
-        ],
-      },
-      {
         company: 'Lima Metropolitan Municipality',
-        period: '2023 — 2026',
-        duration: '3 yrs',
+        period: 'Jul 2023 to Dec 2025',
+        duration: '2.5 yrs',
         location: 'Lima, Peru',
         roles: [
           {
             role: 'Senior Programmer Analyst',
-            period: '2023 — 2026',
+            period: 'Jul 2023 to Dec 2025',
             description: [
               'Part of the team that developed SIAM: Node.js/TypeScript microservices with Docker, per-module CI/CD (GitHub Actions) and Hexagonal + DDD architecture.',
               'Modules of the Electronic Enforcement System (photo and video tickets): REST APIs, a geospatial viewer (deck.gl/Leaflet) and video streaming.',
@@ -457,13 +381,13 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
       },
       {
         company: 'Urban Transport Authority (ATU)',
-        period: '2020 — 2023',
+        period: 'Jan 2021 to Jan 2023',
         duration: '2 yrs',
         location: 'Remote, Peru',
         roles: [
           {
             role: 'Programmer Analyst',
-            period: '2020 — 2023',
+            period: 'Jan 2021 to Jan 2023',
             description: [
               'Tickets module of the Activity Registration System (SRA) with REST APIs (Node.js/Express, SOLID).',
               'TUPA module of the Payment Gateway (JWT + Niubiz).',
@@ -477,13 +401,13 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
       },
       {
         company: 'Cobra Perú',
-        period: '2014 — 2021',
+        period: 'Dec 2014 to Dec 2020',
         duration: '6 yrs',
         location: 'Lima, Peru',
         roles: [
           {
             role: 'Systems Analyst — Head Office',
-            period: '2018 — 2021',
+            period: '2018 to 2020',
             description: [
               'Led the selection and training of the web development team (JS/Node.js) and implemented the GIA integrated administration system (Andean Zone).',
               'Administered databases (SQL Server, MongoDB) and BI dashboards (Qlik Sense, Power BI) for senior management.',
@@ -492,7 +416,7 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
           },
           {
             role: 'Programmer Analyst — Telecommunications',
-            period: '2016 — 2018',
+            period: '2016 to 2018',
             description: [
               'Modules and production/quality reports (JS/Node.js) and automated delivery of indicators by email (C# + SQL Server).',
             ],
@@ -500,7 +424,7 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
           },
           {
             role: 'Database Developer / Programmer Analyst',
-            period: '2015 — 2016',
+            period: '2015 to 2016',
             description: [
               'Stored procedures for indicators (SQL Server 2008 R2) and automated database backups.',
             ],
@@ -508,7 +432,7 @@ export const PORTFOLIO_BY_LOCALE: Record<Locale, PortfolioData> = {
           },
           {
             role: 'Statistical Analyst',
-            period: '2014 — 2015',
+            period: 'Dec 2014 to 2015',
             description: [
               'Production and quality KPI analysis for the client Telefónica del Perú.',
               'Corporate dashboards and KPIs in Power BI.',
