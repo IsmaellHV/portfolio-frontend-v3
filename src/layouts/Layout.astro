@@ -8,6 +8,14 @@ interface Props {
 }
 
 const { lang, title, description } = Astro.props;
+
+// Versión archivada en v3.ismaelhv.com: se diseñó en julio de 2026 y no llegó a la
+// portada (la v4 salió el 20 jul 2026). El canonical apunta al portafolio actual.
+const current = lang === 'en' ? 'https://ismaelhv.com/' : 'https://ismaelhv.com/es/';
+const archive =
+  lang === 'en'
+    ? { text: 'Previous version of this portfolio, designed in July 2026.', link: 'See the current version →' }
+    : { text: 'Versión anterior de este portafolio, diseñada en julio de 2026.', link: 'Ver la versión actual →' };
 ---
 
 <!doctype html>
@@ -21,8 +29,38 @@ const { lang, title, description } = Astro.props;
     <meta name="theme-color" content="#070b07" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <link rel="canonical" href={current} />
   </head>
   <body class="crt min-h-screen antialiased">
+    <div class="archive-bar">
+      <span>{archive.text}</span>
+      <a href={current}>{archive.link}</a>
+    </div>
     <slot />
   </body>
 </html>
+
+<style>
+  .archive-bar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px 14px;
+    padding: 7px 16px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--color-term-dim);
+    background: var(--color-term-bg);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-term-green) 25%, transparent);
+  }
+  .archive-bar a {
+    color: var(--color-term-amber);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
